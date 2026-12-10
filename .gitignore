@@ -225,3 +225,9 @@ dist/
 
 # OS files
 .DS_Store
+
+#extra
+quantdata_bot/
+
+# FinLARES demo site: the Python template rule "/site" (mkdocs output) above would hide the Angular app
+!/site

@@ -1,0 +1,104 @@
+// =============================================================================
+// Project design settings
+// -----------------------------------------------------------------------------
+// Projects edit this file (settings) and `project/` (project-owned CSS).
+// Everything else in `src/styles/` is the reusable foundation.
+//
+// - Keep these values in sync with `design.*` in the project's
+//   `project.config.yaml` (the decision record).
+// - Values here are compile-time inputs. Runtime switching (light/dark,
+//   custom themes) is handled by the theme layer through CSS custom properties.
+// - Every value below is a neutral placeholder, not a brand identity.
+//
+// Docs: docs/design-system/design-tokens.md, docs/design-system/themes.md
+// =============================================================================
+
+// -- Brand colors -------------------------------------------------------------
+// Any valid CSS color. Each seed generates a full 50–950 palette.
+// The seed itself is used as the light-theme `primary` / `secondary` color.
+$brand-primary: #0f5c8c; // FinLARES blue (from the supplied emblem)
+$brand-secondary: #6d5bd0; // violet accent of the dark FinTech identity (was navy #1e2a44 in the light v1)
+
+// Optional additional brand palettes, e.g. ("accent": #c2410c).
+// Generated palettes become available as `palette("accent", 500)`.
+$brand-extra: ();
+
+// Neutral (gray) seed. Low-chroma colors give a neutral ramp; a slightly
+// tinted seed gives a "warm" or "cool" gray family.
+$neutral-seed: #5d6b85; // cool blue-gray: dark surfaces read as deep navy, not flat gray
+
+// Status seeds. Change only when the brand requires it; keep them
+// recognisable (green = success, amber = warning, red = danger, blue = info).
+$status-seeds: (
+  "success": #1f9d55,
+  "warning": #d97706,
+  "danger": #dc2626,
+  "info": #0891b2, // cyan accent
+);
+
+// -- Typography ---------------------------------------------------------------
+// Font stacks. Load web fonts in the application (see typography.md);
+// this file only declares the stacks.
+// Persian-first site: the base stack starts with Vazirmatn because Bootstrap sets
+// `body { font-family: var(--bs-body-font-family) }`, which would otherwise win over
+// the per-language stacks applied on <html lang="fa"> (reported as a Blueprint observation).
+$font-family-base: ("Vazirmatn Variable", Tahoma, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif);
+$font-family-heading: null; // null = same as base
+$font-family-mono: (ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace);
+
+// Per-language font stacks, applied through `:lang()`. Keys are BCP 47
+// language subtags. Example for Persian content:
+//   ("fa": ("Vazirmatn", Tahoma, system-ui, sans-serif))
+$font-families-by-lang: (
+  "fa": ("Vazirmatn Variable", Tahoma, system-ui, sans-serif),
+  "en": ("Vazirmatn Variable", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif),
+);
+
+// Optional overrides of the type scale, e.g. ("md": 1.0625rem).
+$font-size-overrides: ();
+
+// -- Shape --------------------------------------------------------------------
+// Multiplier applied to the radius scale: 0 = sharp, 0.5 = subtle,
+// 1 = default, 1.5 = rounded. Pill and circle are never scaled.
+$radius-scale-factor: 1;
+
+// -- Density ------------------------------------------------------------------
+// "compact" | "comfortable" | "spacious". Affects control heights and
+// component padding, not the spacing scale itself.
+$density: "comfortable";
+
+// -- Color modes and themes ---------------------------------------------------
+// Attribute on <html> that selects the active theme. "data-bs-theme" lets the
+// same attribute drive Bootstrap's color modes and this system's themes.
+$theme-attribute: "data-bs-theme";
+$default-theme: "dark"; // single dark theme (supersedes D-08)
+
+// Built-in themes to emit. Remove "dark" if the project has no dark mode.
+$enabled-themes: ("dark",); // dark only, no switcher (supersedes D-08)
+
+// Per-theme overrides of semantic tokens (see tokens/_semantic.scss for the
+// list of keys). Example: ("light": ("background": #fafaf9)).
+$semantic-overrides: (
+  // Layered deep-navy surfaces for the dark FinTech identity. Every value is
+  // still checked by the contrast gate below.
+  "dark": (
+    "background": #0b1120,
+    "surface": #121a2b,
+    "surface-subtle": #0f1727,
+    "surface-raised": #18223a,
+    "surface-sunken": #080d18,
+    "border": #26324b,
+    "border-subtle": #1b2539,
+    "border-strong": #3a4866,
+  ),
+);
+
+// Additional project themes. Each entry extends an existing theme and
+// overrides selected semantic tokens. Example:
+//   ("high-contrast": ("extends": "light", "tokens": ("text-secondary": #000)))
+$custom-themes: ();
+
+// -- Quality gates ------------------------------------------------------------
+// Compile-time WCAG contrast checks for semantic text/background pairs.
+// "warn" prints warnings, "error" fails the build, "off" disables the check.
+$contrast-check: "error";

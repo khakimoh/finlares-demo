@@ -1,0 +1,111 @@
+{
+  "media_schema_version": 1,
+  "run_id": "20261202_152621_live-1wk-1d",
+  "source": "quantdata_bot: config/finlares.json, Bot/data/charts, Bot/data/bot.db (notes)",
+  "assets": [
+    {
+      "symbol": "BTC-USD",
+      "id": "btc-usd",
+      "name": "Bitcoin",
+      "asset_type": "crypto",
+      "chart_image": "images/reports/20261202_152621_live-1wk-1d/btc-usd.png",
+      "analyst_note": "با توجه به شکسته شدن خط روند اصلی و عدم تزریق درخور پول به مارکت کریپتو انتظار کمی برای بازگشت بیتکوین به بالا تصور میشه.\n\nهمانطور که در تصویر مشاهده میشه بیتکوین حتی حمایت sma 200 هفتگی خود را نیز از دست داده\n\nتا زمانی که سایه جنگ همچنان وجود داره و خبر فاندامنتال ویژه ای حوالی بیتکوین نباشه بعید میدونم روند بازگشتی در انتظار باشه. به طور کلی بیتکوین برای پسا جنگ نیز نیازمند کف سازی است یا در همین محدوده یا در نواحی پایین تر."
+    },
+    {
+      "symbol": "ETH-USD",
+      "id": "eth-usd",
+      "name": "Ethereum",
+      "asset_type": "crypto",
+      "chart_image": "images/reports/20261202_152621_live-1wk-1d/eth-usd.png",
+      "analyst_note": null
+    },
+    {
+      "symbol": "XRP-BTC",
+      "id": "xrp-btc",
+      "name": "Ripple",
+      "asset_type": "crypto",
+      "chart_image": "images/reports/20261202_152621_live-1wk-1d/xrp-btc.png",
+      "analyst_note": null
+    },
+    {
+      "symbol": "SOL-BTC",
+      "id": "sol-btc",
+      "name": "Solana",
+      "asset_type": "crypto",
+      "chart_image": "images/reports/20261202_152621_live-1wk-1d/sol-btc.png",
+      "analyst_note": null
+    },
+    {
+      "symbol": "AAPL",
+      "id": "aapl",
+      "name": "Apple",
+      "asset_type": "stock",
+      "chart_image": "images/reports/20261202_152621_live-1wk-1d/aapl.png",
+      "analyst_note": null
+    },
+    {
+      "symbol": "GOOGL",
+      "id": "googl",
+      "name": "Alphabet",
+      "asset_type": "stock",
+      "chart_image": "images/reports/20261202_152621_live-1wk-1d/googl.png",
+      "analyst_note": null
+    },
+    {
+      "symbol": "TSLA",
+      "id": "tsla",
+      "name": "Tesla",
+      "asset_type": "stock",
+      "chart_image": "images/reports/20261202_152621_live-1wk-1d/tsla.png",
+      "analyst_note": null
+    },
+    {
+      "symbol": "KSS",
+      "id": "kss",
+      "name": "Kohls",
+      "asset_type": "stock",
+      "chart_image": "images/reports/20261202_152621_live-1wk-1d/kss.png",
+      "analyst_note": null
+    },
+    {
+      "symbol": "^NDX",
+      "id": "ndx",
+      "name": "Nasdaq100",
+      "asset_type": "index_etf",
+      "chart_image": "images/reports/20261202_152621_live-1wk-1d/ndx.png",
+      "analyst_note": null
+    },
+    {
+      "symbol": "^GSPC",
+      "id": "gspc",
+      "name": "SP500",
+      "asset_type": "index_etf",
+      "chart_image": "images/reports/20261202_152621_live-1wk-1d/gspc.png",
+      "analyst_note": null
+    },
+    {
+      "symbol": "^DJI",
+      "id": "dji",
+      "name": "DowJones",
+      "asset_type": "index_etf",
+      "chart_image": "images/reports/20261202_152621_live-1wk-1d/dji.png",
+      "analyst_note": null
+    },
+    {
+      "symbol": "GC=F",
+      "id": "gc-f",
+      "name": "Gold",
+      "asset_type": "metal",
+      "chart_image": "images/reports/20261202_152621_live-1wk-1d/gc-f.png",
+      "analyst_note": null
+    },
+    {
+      "symbol": "CL=F",
+      "id": "cl-f",
+      "name": "WTI Crude Oil",
+      "asset_type": "energy",
+      "chart_image": "images/reports/20261202_152621_live-1wk-1d/cl-f.png",
+      "analyst_note": null
+    }
+  ]
+}

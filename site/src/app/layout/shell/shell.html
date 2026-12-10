@@ -1,0 +1,102 @@
+<div class="ds-shell">
+  <a class="ds-skip-link" href="#main" (click)="$event.preventDefault(); main.focus()">پرش به محتوای اصلی</a>
+
+  <header class="ds-shell__header">
+    <a class="fl-brand" routerLink="/" aria-label="FinLARES — خانه">
+      <img src="images/brand/finlares-emblem-96.png" width="32" height="32" alt="" />
+      <span lang="en" dir="ltr">FinLARES</span>
+    </a>
+
+    <nav class="fl-header-nav" aria-label="ناوبری اصلی">
+      <ul class="fl-nav-list">
+        @for (item of navItems; track item.path) {
+          <li>
+            <a
+              class="fl-nav-link"
+              [routerLink]="item.path"
+              routerLinkActive
+              ariaCurrentWhenActive="page"
+              [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+              >{{ item.label }}</a
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+
+    <button
+      #menuButton
+      type="button"
+      class="btn btn-outline-light fl-menu-button"
+      [attr.aria-expanded]="menuOpen()"
+      [attr.aria-controls]="menuId"
+      (click)="toggleMenu()"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        @if (menuOpen()) {
+          <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        } @else {
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        }
+      </svg>
+      <span class="visually-hidden">{{ menuOpen() ? 'بستن منو' : 'باز کردن منو' }}</span>
+    </button>
+  </header>
+
+  @if (menuOpen()) {
+    <button type="button" class="fl-mobile-backdrop" aria-label="بستن منو" tabindex="-1" (click)="closeMenu()"></button>
+    <nav #panel class="fl-mobile-nav" [id]="menuId" aria-label="ناوبری اصلی (موبایل)">
+      <ul class="fl-nav-list fl-nav-list--vertical">
+        @for (item of navItems; track item.path) {
+          <li>
+            <a
+              class="fl-nav-link"
+              [routerLink]="item.path"
+              routerLinkActive
+              ariaCurrentWhenActive="page"
+              [routerLinkActiveOptions]="{ exact: item.exact ?? false }"
+              >{{ item.label }}</a
+            >
+          </li>
+        }
+      </ul>
+    </nav>
+  }
+
+  <main #main class="ds-shell__main fl-shell-main" id="main" tabindex="-1">
+    <router-outlet />
+  </main>
+
+  <footer class="ds-shell__footer">
+    <div class="container fl-footer">
+      <div>
+        <h2><span lang="en" dir="ltr">FinLARES</span></h2>
+        <p class="mb-2">نمایش خروجی‌های واقعی مدل‌های پیش‌بینی FinLARES برای دارایی‌های مالی.</p>
+        <p class="mb-0 small">
+          خروجی‌ها پیش‌بینی‌های احتمالاتی مدل هستند، نه توصیه سرمایه‌گذاری.
+          <a routerLink="/about" fragment="disclaimer">درباره تحلیل‌ها و سلب مسئولیت</a>
+        </p>
+      </div>
+      <nav aria-label="پیوندهای پانویس">
+        <h2>صفحات</h2>
+        <ul>
+          @for (item of navItems; track item.path) {
+            <li><a [routerLink]="item.path">{{ item.label }}</a></li>
+          }
+        </ul>
+      </nav>
+      <div>
+        <h2>ارتباط</h2>
+        <ul>
+          @if (config.contactEmail) {
+            <li><a [href]="'mailto:' + config.contactEmail" dir="ltr">{{ config.contactEmail }}</a></li>
+          }
+          @if (config.telegramUrl) {
+            <li><a [href]="config.telegramUrl" target="_blank" rel="noopener noreferrer">کانال تلگرام (پنجره جدید)</a></li>
+          }
+          <li><a routerLink="/contact">صفحه تماس با ما</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</div>

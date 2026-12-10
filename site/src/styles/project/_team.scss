@@ -1,0 +1,129 @@
+// Founder profile cards on the About page. Avatars are initials placeholders:
+// no portraits were supplied, and none are invented.
+@use "../abstracts" as ds;
+
+.fl-team {
+  display: grid;
+  gap: ds.space(6);
+
+  @include ds.media-up("md") {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @include ds.media-up("xl") {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.fl-founder {
+  display: flex;
+  flex-direction: column;
+  gap: ds.space(4);
+  block-size: 100%;
+  padding: ds.space(6);
+  border: ds.border-width() solid var(--ds-color-border);
+  border-radius: ds.radius("container");
+  background-color: var(--ds-color-surface);
+  box-shadow: ds.shadow("sm");
+
+  &__head {
+    display: flex;
+    gap: ds.space(4);
+    align-items: center;
+  }
+
+  &__avatar {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    inline-size: ds.space(16);
+    block-size: ds.space(16);
+    border: ds.border-width("medium") solid var(--fl-accent-border);
+    border-radius: ds.radius("circle");
+    background-color: var(--fl-accent-bg);
+    color: var(--fl-accent-text);
+    font-size: ds.font-size("xl");
+    font-weight: ds.font-weight("bold");
+
+    @each $accent in ("primary", "secondary", "info") {
+      &[data-accent="#{$accent}"] {
+        --fl-accent-bg: var(--ds-color-#{$accent}-subtle);
+        --fl-accent-border: var(--ds-color-#{$accent});
+        --fl-accent-text: var(--ds-color-#{$accent}-text);
+      }
+    }
+  }
+
+  &__name {
+    margin: 0;
+    font-size: ds.font-size("xl");
+    font-weight: ds.font-weight("bold");
+  }
+
+  &__role {
+    margin: ds.space(1) 0 0;
+    color: var(--ds-color-primary-text);
+    font-size: ds.font-size("sm");
+    font-weight: ds.font-weight("semibold");
+  }
+
+  &__role-en {
+    margin: 0;
+    color: var(--ds-color-text-tertiary);
+    font-size: ds.font-size("xs");
+    text-align: end;
+  }
+
+  &__bio {
+    margin: 0;
+    color: var(--ds-color-text-secondary);
+    font-size: ds.font-size("sm");
+    line-height: ds.line-height("relaxed");
+  }
+
+  &__facts {
+    display: grid;
+    gap: ds.space(3);
+    margin: 0;
+    padding-block-start: ds.space(4);
+    border-block-start: ds.border-width() solid var(--ds-color-border-subtle);
+    font-size: ds.font-size("sm");
+
+    dt {
+      margin-block-end: ds.space(1);
+      color: var(--ds-color-text-tertiary);
+      font-size: ds.font-size("xs");
+      font-weight: ds.font-weight("semibold");
+    }
+
+    dd {
+      margin: 0;
+    }
+
+    ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: ds.space(1) ds.space(2);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      padding: ds.space(1) ds.space(2);
+      border: ds.border-width() solid var(--ds-color-border);
+      border-radius: ds.radius("sm");
+      background-color: var(--ds-color-surface-subtle);
+      font-size: ds.font-size("xs");
+    }
+  }
+
+  &__planned {
+    display: flex;
+    flex-wrap: wrap;
+    gap: ds.space(2);
+    align-items: center;
+    margin: auto 0 0;
+    font-size: ds.font-size("sm");
+  }
+}

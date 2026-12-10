@@ -1,0 +1,163 @@
+// Probability distributions (five-class and binary) and directional labels.
+// Colour is never the only signal: every row also carries its label and value.
+@use "../abstracts" as ds;
+
+$_mix-light: 45%;
+
+.fl-prob {
+  display: grid;
+  gap: ds.space(2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &__row {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, auto) minmax(0, 1fr) 3.75rem;
+    gap: ds.space(2);
+    align-items: center;
+    font-size: ds.font-size("sm");
+  }
+
+  &__label {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 ds.space(1);
+    align-items: baseline;
+  }
+
+  &__gloss {
+    color: var(--ds-color-text-secondary);
+    font-size: ds.font-size("xs");
+  }
+
+  &__track {
+    block-size: ds.space(3);
+    overflow: hidden;
+    border-radius: ds.radius("pill");
+    background-color: var(--ds-color-surface-sunken);
+  }
+
+  &__fill {
+    display: block;
+    block-size: 100%;
+    border-radius: ds.radius("pill");
+    background-color: var(--fl-tone);
+  }
+
+  &__value {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-weight: ds.font-weight("semibold");
+    text-align: end;
+  }
+
+  &__row[data-top] &__label {
+    font-weight: ds.font-weight("bold");
+  }
+}
+
+// Tone mapping (semantic tokens; lighter tints are mixed from the same tokens).
+[data-tone] {
+  --fl-tone: var(--ds-color-border-strong);
+  --fl-tone-text: var(--ds-color-text-secondary);
+}
+
+[data-tone="strong-down"] {
+  --fl-tone: var(--ds-color-danger);
+  --fl-tone-text: var(--ds-color-danger-text);
+}
+
+[data-tone="down"] {
+  --fl-tone: color-mix(in srgb, var(--ds-color-danger) #{$_mix-light}, var(--ds-color-surface));
+  --fl-tone-text: var(--ds-color-danger-text);
+}
+
+[data-tone="up"] {
+  --fl-tone: color-mix(in srgb, var(--ds-color-success) #{$_mix-light}, var(--ds-color-surface));
+  --fl-tone-text: var(--ds-color-success-text);
+}
+
+[data-tone="strong-up"] {
+  --fl-tone: var(--ds-color-success);
+  --fl-tone-text: var(--ds-color-success-text);
+}
+
+// Directional pill: arrow glyph + text + value, never colour alone.
+.fl-direction {
+  display: inline-flex;
+  gap: ds.space(1);
+  align-items: center;
+  padding: ds.space(1) ds.space(2);
+  border-radius: ds.radius("control");
+  background-color: color-mix(in srgb, var(--fl-tone) 14%, var(--ds-color-surface));
+  color: var(--fl-tone-text);
+  font-size: ds.font-size("sm");
+  font-weight: ds.font-weight("semibold");
+  white-space: nowrap;
+}
+
+// Two-segment DOWN | UP bar used on cards.
+.fl-split {
+  display: flex;
+  block-size: ds.space(2);
+  overflow: hidden;
+  border-radius: ds.radius("pill");
+  background-color: var(--ds-color-surface-sunken);
+
+  > span {
+    display: block;
+    background-color: var(--fl-tone);
+  }
+}
+
+// ---- Asset cards ---------------------------------------------------------------
+.fl-asset-card {
+  &__head {
+    display: flex;
+    gap: ds.space(3);
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  &__symbol {
+    color: var(--ds-color-text-secondary);
+    font-size: ds.font-size("sm");
+  }
+
+  &__price {
+    margin: 0;
+    font-size: ds.font-size("2xl");
+    font-weight: ds.font-weight("bold");
+    font-variant-numeric: tabular-nums lining-nums;
+  }
+
+  &__horizons {
+    display: grid;
+    gap: ds.space(3);
+  }
+
+  &__horizon {
+    display: grid;
+    gap: ds.space(2);
+    padding: ds.space(3);
+    border: ds.border-width() solid var(--ds-color-border-subtle);
+    border-radius: ds.radius("md");
+    background-color: var(--ds-color-background);
+  }
+
+  &__horizon-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: ds.space(2);
+    align-items: center;
+    justify-content: space-between;
+    font-size: ds.font-size("sm");
+  }
+}
+
+.fl-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: ds.space(2);
+  margin-block-end: ds.space(6);
+}

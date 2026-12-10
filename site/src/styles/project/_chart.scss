@@ -1,0 +1,100 @@
+// Price & moving-average chart drawn as inline SVG from the report's series.
+@use "../abstracts" as ds;
+
+.fl-chart {
+  position: relative;
+  /*rtl:ignore*/
+  direction: ltr; // time runs left to right, as in the bot charts
+
+  svg {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+    touch-action: pan-y;
+  }
+
+  &__grid {
+    stroke: var(--ds-color-border-subtle);
+    stroke-width: 1;
+  }
+
+  &__axis-label {
+    fill: var(--ds-color-text-secondary);
+    font-size: 11px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  &__line {
+    fill: none;
+    stroke-width: 2;
+    stroke-linejoin: round;
+
+    &--mid {
+      stroke: var(--ds-color-secondary);
+    }
+
+    &--sma50 {
+      stroke: var(--ds-color-warning);
+      stroke-dasharray: 6 4;
+    }
+
+    &--sma200 {
+      stroke: var(--ds-color-text-tertiary);
+      stroke-dasharray: 2 3;
+    }
+  }
+
+  &__cursor {
+    stroke: var(--ds-color-border-strong);
+    stroke-width: 1;
+  }
+
+  &__dot {
+    fill: var(--ds-color-secondary);
+  }
+
+  &__tooltip {
+    position: absolute;
+    inset-block-start: 0;
+    z-index: ds.z("raised");
+    min-inline-size: 10rem;
+    padding: ds.space(2) ds.space(3);
+    border: ds.border-width() solid var(--ds-color-border);
+    border-radius: ds.radius("md");
+    background-color: var(--ds-color-surface-raised);
+    box-shadow: ds.shadow("md");
+    font-size: ds.font-size("xs");
+    pointer-events: none;
+  }
+
+  &__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: ds.space(4);
+    margin: ds.space(2) 0 0;
+    padding: 0;
+    font-size: ds.font-size("xs");
+    list-style: none;
+
+    li {
+      display: inline-flex;
+      gap: ds.space(1);
+      align-items: center;
+    }
+  }
+
+  &__swatch {
+    inline-size: ds.space(5);
+    block-size: 0;
+    border-block-start: 2px solid var(--ds-color-secondary);
+
+    &--sma50 {
+      border-block-start: 2px dashed var(--ds-color-warning);
+    }
+
+    &--sma200 {
+      border-block-start: 2px dotted var(--ds-color-text-tertiary);
+    }
+  }
+}

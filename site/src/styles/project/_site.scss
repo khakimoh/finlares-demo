@@ -1,0 +1,383 @@
+// Site frame and page patterns: header navigation, footer, hero, cards.
+@use "../abstracts" as ds;
+
+// In-page anchors (e.g. #/about#disclaimer) must not end up under the sticky header.
+html {
+  scroll-padding-block-start: calc(#{ds.layout-size("header-height")} + #{ds.space(4)});
+}
+
+// ---- Header -----------------------------------------------------------------
+.fl-brand {
+  display: inline-flex;
+  gap: ds.space(2);
+  align-items: center;
+  color: var(--ds-color-text-primary);
+  font-weight: ds.font-weight("bold");
+  font-size: ds.font-size("lg");
+  text-decoration: none;
+
+  img {
+    inline-size: ds.icon-size("xl");
+    block-size: ds.icon-size("xl");
+    border-radius: ds.radius("sm");
+  }
+
+  &:hover {
+    color: var(--ds-color-primary);
+  }
+}
+
+.fl-header-nav {
+  display: none;
+  margin-inline-start: auto;
+
+  @include ds.media-up("lg") {
+    display: block;
+  }
+}
+
+.fl-nav-list {
+  display: flex;
+  gap: ds.space(1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  &--vertical {
+    flex-direction: column;
+  }
+}
+
+.fl-nav-link {
+  display: flex;
+  align-items: center;
+  min-block-size: ds.control-height("md");
+  padding-inline: ds.space(3);
+  border-radius: ds.radius("control");
+  color: var(--ds-color-text-secondary);
+  font-weight: ds.font-weight("medium");
+  text-decoration: none;
+
+  &:hover {
+    background-color: var(--ds-color-surface-subtle);
+    color: var(--ds-color-text-primary);
+  }
+
+  &[aria-current="page"] {
+    background-color: var(--ds-color-primary-subtle);
+    color: var(--ds-color-primary-text);
+  }
+}
+
+.fl-menu-button {
+  @include ds.target-size(ds.control-height("lg"));
+
+  margin-inline-start: auto;
+
+  @include ds.media-up("lg") {
+    display: none;
+  }
+}
+
+.fl-mobile-nav {
+  position: fixed;
+  inset-block: ds.layout-size("header-height") 0;
+  inset-inline-start: 0;
+  z-index: ds.z("drawer");
+  inline-size: min(18rem, 85vw);
+  padding: ds.space(4);
+  border-inline-end: ds.border-width() solid var(--ds-color-border);
+  background-color: var(--ds-color-surface);
+  box-shadow: ds.shadow("lg");
+
+  @include ds.media-up("lg") {
+    display: none;
+  }
+}
+
+.fl-mobile-backdrop {
+  position: fixed;
+  inset: ds.layout-size("header-height") 0 0;
+  z-index: ds.z("drawer-backdrop");
+  border: 0;
+  background-color: rgb(var(--ds-color-overlay-rgb) / 0.4);
+
+  @include ds.media-up("lg") {
+    display: none;
+  }
+}
+
+// The shell's <main> already has padding; full-bleed sections cancel it.
+.fl-shell-main {
+  padding: 0;
+
+  @include ds.media-up("lg") {
+    padding: 0;
+  }
+}
+
+// ---- Page sections -----------------------------------------------------------
+.fl-band {
+  &--subtle {
+    background-color: var(--ds-color-surface-subtle);
+  }
+
+  &--hero {
+    border-block-end: ds.border-width() solid var(--ds-color-border-subtle);
+    background: linear-gradient(
+      180deg,
+      var(--ds-color-primary-subtle),
+      var(--ds-color-background)
+    );
+  }
+}
+
+.fl-page-header {
+  padding-block: ds.space(10) ds.space(6);
+}
+
+.fl-lead {
+  @include ds.type-role("body-lg");
+
+  color: var(--ds-color-text-secondary);
+}
+
+.fl-eyebrow {
+  display: inline-block;
+  margin-block-end: ds.space(3);
+  color: var(--ds-color-primary-text);
+  font-weight: ds.font-weight("semibold");
+  font-size: ds.font-size("sm");
+}
+
+.fl-hero {
+  display: grid;
+  gap: ds.space(8);
+  align-items: center;
+
+  @include ds.media-up("lg") {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  &__now {
+    display: flex;
+    flex-wrap: wrap;
+    gap: ds.space(2);
+    align-items: center;
+    margin-block-end: ds.space(6);
+    color: var(--ds-color-text-secondary);
+    font-size: ds.font-size("sm");
+  }
+
+  // The emblem artwork has an opaque white background; on the dark theme it is
+  // shown as a framed tile instead of being recoloured.
+  &__emblem {
+    justify-self: center;
+    inline-size: min(16rem, 65%);
+    block-size: auto;
+    border: ds.border-width() solid var(--ds-color-border-strong);
+    border-radius: ds.radius("xl");
+    box-shadow: ds.shadow("lg");
+  }
+}
+
+.fl-section-title {
+  margin-block-end: ds.space(2);
+}
+
+.fl-section-intro {
+  margin-block-end: ds.space(8);
+  color: var(--ds-color-text-secondary);
+}
+
+// ---- Cards -----------------------------------------------------------------
+.fl-card {
+  display: flex;
+  flex-direction: column;
+  gap: ds.space(3);
+  block-size: 100%;
+  padding: ds.space(5);
+  border: ds.border-width() solid var(--ds-color-border);
+  border-radius: ds.radius("container");
+  background-color: var(--ds-color-surface);
+  box-shadow: ds.shadow("xs");
+
+  &__title {
+    margin: 0;
+    font-size: ds.font-size("lg");
+    font-weight: ds.font-weight("semibold");
+  }
+
+  &__text {
+    margin: 0;
+    color: var(--ds-color-text-secondary);
+  }
+
+  &__footer {
+    margin-block-start: auto;
+  }
+}
+
+.fl-status {
+  display: inline-flex;
+  gap: ds.space(1);
+  align-items: center;
+  align-self: flex-start;
+  padding: ds.space(1) ds.space(2);
+  border: ds.border-width() solid var(--ds-color-border);
+  border-radius: ds.radius("pill");
+  font-size: ds.font-size("xs");
+  font-weight: ds.font-weight("semibold");
+
+  &::before {
+    inline-size: ds.space(2);
+    block-size: ds.space(2);
+    border-radius: ds.radius("circle");
+    background-color: currentcolor;
+    content: "";
+  }
+
+  &[data-status="operational"] {
+    border-color: var(--ds-color-success-border);
+    background-color: var(--ds-color-success-subtle);
+    color: var(--ds-color-success-text);
+  }
+
+  &[data-status="development"] {
+    border-color: var(--ds-color-warning-border);
+    background-color: var(--ds-color-warning-subtle);
+    color: var(--ds-color-warning-text);
+  }
+
+  // Product vision: hollow dot, so the difference is not carried by colour alone.
+  &[data-status="vision"] {
+    border-color: var(--ds-color-secondary-border);
+    background-color: var(--ds-color-secondary-subtle);
+    color: var(--ds-color-secondary-text);
+
+    &::before {
+      border: ds.border-width("medium") solid currentcolor;
+      background-color: transparent;
+    }
+  }
+}
+
+// Neutral category label (replaces Bootstrap's light badge on dark surfaces).
+.fl-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: ds.space(1) ds.space(2);
+  border: ds.border-width() solid var(--ds-color-border);
+  border-radius: ds.radius("sm");
+  background-color: var(--ds-color-surface-subtle);
+  color: var(--ds-color-text-secondary);
+  font-size: ds.font-size("xs");
+  font-weight: ds.font-weight("semibold");
+  line-height: ds.line-height("tight");
+  white-space: nowrap;
+}
+
+.fl-steps {
+  display: grid;
+  gap: ds.space(4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: fl-step;
+
+  > li {
+    position: relative;
+    padding-inline-start: ds.space(12);
+    counter-increment: fl-step;
+
+    &::before {
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block-start: 0;
+      display: grid;
+      place-items: center;
+      inline-size: ds.space(8);
+      block-size: ds.space(8);
+      border-radius: ds.radius("circle");
+      background-color: var(--ds-color-primary-subtle);
+      color: var(--ds-color-primary-text);
+      font-weight: ds.font-weight("bold");
+      content: counter(fl-step);
+    }
+  }
+}
+
+.fl-notice {
+  padding: ds.space(4) ds.space(5);
+  border: ds.border-width() solid var(--ds-color-warning-border);
+  border-inline-start-width: ds.border-width("thick");
+  border-radius: ds.radius("container");
+  background-color: var(--ds-color-warning-subtle);
+  color: var(--ds-color-text-primary);
+
+  &--compact {
+    padding: ds.space(3) ds.space(4);
+    font-size: ds.font-size("sm");
+  }
+
+  p:last-child {
+    margin-block-end: 0;
+  }
+}
+
+.fl-ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.fl-meta {
+  color: var(--ds-color-text-secondary);
+  font-size: ds.font-size("sm");
+}
+
+// ---- Footer ------------------------------------------------------------------
+.fl-footer {
+  display: grid;
+  gap: ds.space(6);
+
+  @include ds.media-up("md") {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+
+  a {
+    color: var(--ds-color-text-secondary);
+  }
+
+  h2 {
+    margin-block-end: ds.space(2);
+    color: var(--ds-color-text-primary);
+    font-size: ds.font-size("md");
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li + li {
+    margin-block-start: ds.space(1);
+  }
+}
+
+.fl-contact-list {
+  display: grid;
+  gap: ds.space(4);
+  margin: 0;
+
+  dt {
+    color: var(--ds-color-text-secondary);
+    font-size: ds.font-size("sm");
+    font-weight: ds.font-weight("medium");
+  }
+
+  dd {
+    margin: 0;
+    font-size: ds.font-size("lg");
+  }
+}

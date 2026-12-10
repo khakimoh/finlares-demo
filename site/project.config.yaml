@@ -1,0 +1,90 @@
+# FinLARES demo website: Blueprint project configuration (Layer 5).
+# Validated with the Blueprint validator from the repository root:
+#   node scripts/validate-config.mjs site/project.config.yaml
+schema_version: 1
+blueprint: { version: "2.0.0", source: "this repository (root)" }
+project:
+  name: finlares-demo
+  display_name: FinLARES Demo Website
+  description: Persian-first static demonstration site presenting existing FinLARES model outputs to investors and partners.
+  type: business-website
+  audience: Investors, accelerator reviewers and business partners, mostly Persian-speaking.
+  locales: [fa]
+  default_locale: fa
+frontend:
+  framework: angular
+  framework_version: "22"
+  language: typescript
+  styling: scss
+  css_framework: bootstrap
+  css_framework_version: "5.3"
+  package_manager: npm
+  rendering: csr
+  test_runner: vitest
+design:
+  visual_direction: calm, precise, trustworthy; dark FinTech identity (deep navy surfaces, blue / cyan / violet accents)
+  colors: { primary: "#0f5c8c", secondary: "#6d5bd0", neutral: "#5d6b85" } # info status seed #0891b2 (cyan accent) is set in config/_project.scss
+  typography:
+    font_family_base: Vazirmatn Variable, Tahoma, system-ui stack
+    fonts_by_locale: { fa: Vazirmatn Variable }
+    font_loading: self-hosted
+  shape: default
+  density: comfortable
+  themes: { default: dark, enabled: [dark], user_selectable: false, follow_system: false }
+  direction: rtl
+architecture:
+  structure: feature-based
+  routing: true
+  lazy_loading: true
+  state_management: signals
+  api: { style: none, base_url_source: "none (static JSON files under public/static-data)" }
+  authentication: none
+  selector_prefix: fl
+  file_name_style: "2025"
+quality:
+  accessibility_target: WCAG 2.2 AA
+  responsive: true
+  supported_browsers: defaults
+  testing: { unit: true, e2e: false, accessibility_automation: false }
+  performance_budget: { initial_warning_kb: 700, initial_error_kb: 1000, component_style_warning_kb: 4, component_style_error_kb: 8 }
+requirements:
+  features:
+    - { id: home, name: Home, priority: must }
+    - { id: about, name: About Us and disclaimer, priority: must }
+    - { id: model-outputs, name: Model Outputs, priority: must }
+    - { id: contact, name: Contact Us, priority: must }
+  integrations: []
+  constraints:
+    - static site only (GitHub Pages under /finlares-demo/)
+    - no runtime external dependencies
+    - real FinLARES report data only (live_report.json and the bot's chart images and notes)
+customizations:
+  deviations:
+    - id: DEV-001
+      standard: docs/technologies/angular/architecture.md (runtime APP_CONFIG and API base URL)
+      decision: No core/config and no provideAppConfig; data URLs are relative constants in core/report/report-api.ts.
+      rationale: There is no backend and no per-environment value.
+    - id: DEV-002
+      standard: docs/technologies/deployment (host provides the single-page fallback)
+      decision: Hash routing (withHashLocation) instead of path URLs; no 404.html copy is published.
+      rationale: GitHub Pages cannot rewrite unknown paths. Hash URLs make every deep link, including ?asset=<id>, work on a plain static host. Replaces the earlier 404.html plan.
+    - id: DEV-003
+      standard: src/app/layout (golden-example sidebar shell, English strings)
+      decision: Header-only shell with horizontal navigation from lg and an off-canvas menu below; Persian strings.
+      rationale: Four-page content site; allowed by layout-and-responsive section 3 for content sites, recorded for transparency.
+    - id: DEV-004
+      standard: docs/design-system (per-locale font stacks via $font-families-by-lang)
+      decision: Vazirmatn Variable is also the first entry of $font-family-base in src/styles/config/_project.scss.
+      rationale: Bootstrap sets the body font-family from $font-family-base, which overrides the per-lang stacks; without this the Persian font was not applied. Reported as a Blueprint observation.
+    - id: DEV-005
+      standard: docs/project/DATA_SCHEMA.md (Phase 1 predictions.json contract)
+      decision: The site reads the bot's own live_report.json (schema 2) plus report_media.json produced by scripts/export-bot-report.py.
+      rationale: The real report format became available in Phase 2; reading it unchanged avoids a second, hand-made data format.
+    - id: DEV-006
+      standard: package dependency approval (no charting library)
+      decision: Price charts are small inline SVG components drawn from the report's own price and moving-average series.
+      rationale: Avoids a new runtime dependency; nothing is plotted that the report does not contain.
+    - id: DEV-007
+      standard: docs/project D-03 (only config/_project.scss and project/ of the copied styles are edited)
+      decision: vendors/bootstrap/_index.scss reads Bootstrap's compile-time colors from the default theme (project.$default-theme) instead of the hard-coded "light" theme.
+      rationale: The site ships a single dark theme. Bootstrap compiles button variants from static Sass colors, so reading them from "light" made outline buttons unreadable on dark surfaces; with only "dark" enabled the "light" lookup would not compile at all. One-line change, no Bootstrap source edited. Possibly worth promoting to the Blueprint.

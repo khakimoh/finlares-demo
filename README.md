@@ -1,580 +1,341 @@
-# Web Design & Engineering Blueprint
+# FinLARES Demo
 
-A reusable foundation for building websites and web applications with AI coding agents
-(Claude Code, Codex and others): engineering principles, a brand-neutral design system,
-technology guides, agent instructions and project templates — in one place, versioned.
+A static, Persian-first demonstration website for **FinLARES**, an AI-based financial market
+analysis project. The site presents the existing outputs of the FinLARES prediction models
+(weekly and daily probability estimates for a set of financial assets), together with the
+analyst notes and chart images produced by the project's Telegram bot.
 
 | | |
 | --- | --- |
-| Version | `2.0.0` (see [CHANGELOG.md](CHANGELOG.md)) |
-| Primary technology profile | Angular 22 · TypeScript · SCSS (Dart Sass) · Bootstrap 5.3 |
-| Accessibility target | WCAG 2.2 AA |
-| Entry point for AI agents | [AGENTS.md](AGENTS.md) |
-| Live showcase | [playground/](playground/playground.md) |
+| Application | [`site/`](site/site.md) (Angular 22, TypeScript, SCSS, Bootstrap 5.3) |
+| Language and direction | Persian (`fa`), right-to-left |
+| Hosting | GitHub Pages, deployed by GitHub Actions |
+| Data | Local JSON and PNG files under `site/public/` (no backend) |
 | License | [MIT](LICENSE) |
-
----
 
 ## Contents
 
-1. [What this repository is](#1-what-this-repository-is)
-2. [Quick start: use it in a new front-end project (VS Code)](#2-quick-start-use-it-in-a-new-front-end-project-vs-code)
-3. [See the design system in the Playground](#3-see-the-design-system-in-the-playground)
-4. [Main capabilities](#4-main-capabilities)
-5. [Architecture](#5-architecture)
-6. [Repository structure](#6-repository-structure)
-7. [Working with AI agents](#7-working-with-ai-agents)
-8. [Reuse and extension](#8-reuse-and-extension)
-9. [Versioning and maintenance](#9-versioning-and-maintenance)
-10. [Validation](#10-validation)
-11. [Limitations and open decisions](#11-limitations-and-open-decisions)
+1. [Overview](#overview)
+2. [Live demo](#live-demo)
+3. [Features](#features)
+4. [Technology stack](#technology-stack)
+5. [Project structure](#project-structure)
+6. [Prerequisites](#prerequisites)
+7. [Installation](#installation)
+8. [Running locally](#running-locally)
+9. [Production build](#production-build)
+10. [Deployment to GitHub Pages](#deployment-to-github-pages)
+11. [Data and model outputs](#data-and-model-outputs)
+12. [CI/CD](#cicd)
+13. [Current limitations and scope](#current-limitations-and-scope)
+14. [Web Design Blueprint](#web-design-blueprint)
+15. [License](#license)
 
----
+## Overview
 
-## 1. What this repository is
+**Purpose.** FinLARES produces daily and weekly market predictions for financial assets and
+publishes them as structured reports through a Telegram bot (`quantdata_bot`). This repository
+contains a website that presents those existing outputs in a readable, browsable form.
 
-This repository is a **blueprint**, not a website or a product. It contains no business
-logic, no domain-specific terms and no fixed brand.
+**Audience.** Investors, accelerator reviewers and business partners, mostly Persian-speaking
+(see [`site/project.config.yaml`](site/project.config.yaml)).
 
-**The problem it solves.** Every new web project repeats the same foundational decisions:
-how colors are organized, which spacing scale to use, how Bootstrap is customized, where SCSS
-files go, how Angular folders are structured, and how to explain all of this to an AI agent.
-Without a shared reference, every project ends up different, values are hard-coded and
-duplicated, and accessibility, RTL and dark mode are left until the end.
+**Problem domain.** Probability-based, model-generated analysis of financial market direction
+(for example cryptocurrencies, commodities, stock indices and individual stocks).
 
-**What it does instead.** It makes those decisions once — documented and automatically
-checked — and lets each project specify only what is unique to it: brand colors, fonts,
-themes, features and integrations.
+**Scope.** This is a demonstration and product-presentation website, not an operational financial
+platform. It displays one exported report run as it was produced by the models. It does not
+generate predictions, run models, connect to markets or provide investment advice.
 
-**Who it is for.** Front-end developers starting a project, teams that want several projects
-on the same foundation, designers who want to define a visual identity through a few
-parameters, and anyone building with AI coding agents.
-
-**How it helps AI agents.** Instead of re-explaining your preferences in every conversation,
-the agent reads the short [AGENTS.md](AGENTS.md), then your project's `project.config.yaml`,
-and only the documents its current task needs. Step-by-step workflows and tested golden
-examples make the expected implementation style concrete, and approval gates keep major
-decisions with you.
-
-**How it differs from a UI component library.**
-
-| UI component library | This blueprint |
+| Implemented in this repository | Not implemented |
 | --- | --- |
-| Ready-made components to import | Standards, design tokens, patterns and workflows |
-| Ships its own look and brand | Takes the brand from your project |
-| Tied to one framework | Principles and design system are framework-independent; technology profiles implement them |
-| UI layer only | From coding and security standards to architecture, testing and how agents work |
-| Re-implements components | Uses native HTML and Bootstrap first, fills only real gaps |
+| Static website presenting an exported FinLARES report run | Live or real-time data |
+| Weekly and daily five-class and binary probabilities per asset | Generating new predictions on the site |
+| Model summary line, analyst notes and bot chart images | User accounts, trading, portfolios or transactions |
+| Script to export a new report run from a local bot checkout | Backend, database or external APIs |
 
----
+The site's Home and About pages label each capability as implemented, in development or planned;
+those labels are the authoritative description of the product's status.
 
-## 2. Quick start: use it in a new front-end project (VS Code)
+## Live demo
 
-Follow these steps in order. They take a new, empty Angular project from zero to "an AI agent
-is building features with your design system". Commands are for the VS Code integrated
-terminal (**Terminal → New Terminal**) on macOS or Linux; on Windows, use Git Bash or replace
-`cp -R` with `Copy-Item -Recurse` and `rm` with `Remove-Item` in PowerShell.
+Expected URL: **<https://khakimoh.github.io/finlares-demo/>**
 
-### What you need (once)
+The URL is derived from the Git remote (`https://github.com/khakimoh/finlares-demo.git`) using
+GitHub's project-page pattern `https://<owner>.github.io/<repository>/`. The site is **not yet
+verified as live**: at the time of writing the deployment workflow has not run on GitHub and the
+Pages source setting has not been confirmed (see
+[DEPLOYMENT_GUIDE.md](docs/project/DEPLOYMENT_GUIDE.md)).
 
-- [VS Code](https://code.visualstudio.com/), [Git](https://git-scm.com/) and [Node.js](https://nodejs.org/) 20.19 or newer
-- The Angular CLI: `npm install -g @angular/cli@22`
-- Recommended VS Code extensions:
+## Features
 
-  | Extension | Why |
-  | --- | --- |
-  | Angular Language Service | Template completion and errors |
-  | ESLint | Lint feedback in the editor |
-  | Prettier | Formatting on save |
-  | EditorConfig | Applies the shared `.editorconfig` |
-  | YAML (Red Hat) | Validates `project.config.yaml` against the schema while you type |
-  | An AI agent: Claude Code, Codex or GitHub Copilot | Builds the project following the blueprint |
+The site has four pages, served with hash routing (URLs of the form `/#/outputs`):
 
-Keep the blueprint and your projects **side by side** in one parent folder. All paths below
-assume this layout:
-
-```text
-~/dev/
-├── web-design-blueprint-system/   ← this repository (cloned once, used by every project)
-└── my-site/                       ← your new project
-```
-
-### Step 1 — Get the blueprint and pin a version
-
-```bash
-mkdir -p ~/dev && cd ~/dev
-git clone https://github.com/khakimoh/web-design-blueprint-system.git
-git -C web-design-blueprint-system checkout v2.0.0
-```
-
-Pinning a tag means later changes to the blueprint never change your project by surprise.
-(You can also clone from VS Code: **Command Palette → Git: Clone**.)
-
-### Step 2 — Create the Angular project
-
-```bash
-cd ~/dev
-ng new my-site --style=scss --routing --ssr=false --ai-config=none
-cd my-site
-```
-
-Keep the CLI defaults (standalone components, zoneless, strict mode, Vitest).
-`--ai-config=none` is used because the agent instructions come from this blueprint.
-
-### Step 3 — Open the project and the blueprint together in VS Code
-
-Create `my-site/my-site.code-workspace`:
-
-```json
-{
-  "folders": [
-    { "path": "." },
-    { "path": "../web-design-blueprint-system", "name": "blueprint (reference — do not edit)" }
-  ],
-  "settings": {
-    "files.readonlyInclude": { "**/web-design-blueprint-system/**": true }
-  }
-}
-```
-
-Then open it: **File → Open Workspace from File… → my-site.code-workspace**. You now see both
-folders in the Explorer; the blueprint is read-only, so nobody edits it by accident. The
-documentation stays in the blueprint — you do **not** copy `docs/` into your project.
-
-### Step 4 — Add the project templates
-
-```bash
-cp ../web-design-blueprint-system/templates/project.config.yaml .
-mkdir -p docs
-cp ../web-design-blueprint-system/templates/project-brief.md docs/
-```
-
-In `project.config.yaml`, change the first line so VS Code validates it against the schema:
-
-```yaml
-# yaml-language-server: $schema=../web-design-blueprint-system/schemas/project-config.schema.json
-```
-
-### Step 5 — Describe your website
-
-Fill in `docs/project-brief.md`: purpose, website type, target users, languages and text
-direction, features with priorities, integrations, technology and design preferences, and
-constraints. Write "Unknown" where you are unsure — the agent will ask instead of guessing.
-You can leave `project.config.yaml` for the agent to fill in from the brief (step 9).
-
-### Step 6 — Add the design foundation (styles and Bootstrap)
-
-```bash
-cp -R ../web-design-blueprint-system/src/styles ./src/styles
-rm src/styles.scss
-npm install bootstrap@~5.3.9
-```
-
-In `angular.json`, under `projects → my-site → architect → build → options`, set:
-
-```json
-"styles": ["src/styles/main.scss"],
-"stylePreprocessorOptions": { "includePaths": ["src/styles"] }
-```
-
-`src/styles/` is the only part of the blueprint you copy, because it is real code that your
-build compiles.
-
-### Step 7 — Set your brand
-
-Open `src/styles/config/_project.scss` — the **only** style file you edit (project-specific CSS
-goes in `src/styles/project/`):
-
-```scss
-$brand-primary: #0f766e;      // your main brand color, used exactly on primary buttons
-$brand-secondary: #475569;
-$font-family-base: (Inter, system-ui, sans-serif);
-$radius-scale-factor: 1;      // 0 sharp · 0.5 subtle · 1 default · 1.5 rounded
-$density: "comfortable";      // compact · comfortable · spacious
-$enabled-themes: ("light", "dark");
-```
-
-Full palettes, hover states, readable text colors, the dark theme and Bootstrap's variables
-are all generated from these values. If a color does not have enough contrast, the build
-warns you. Record the same choices under `design:` in `project.config.yaml`.
-
-### Step 8 — Connect your AI agent
-
-Create `AGENTS.md` in the project root:
-
-```markdown
-# AGENTS.md
-This project follows the Web Design & Engineering Blueprint v2.0.0,
-located at ../web-design-blueprint-system (read-only — never edit it).
-
-1. Read ../web-design-blueprint-system/AGENTS.md first and follow its reading order.
-2. Then read ./project.config.yaml and ./docs/project-brief.md.
-3. Project-specific notes: <only what is unique to this project>
-```
-
-For Claude Code, also create `CLAUDE.md` containing the single line `@AGENTS.md`. Codex reads
-`AGENTS.md` directly. For other agents, point their instruction file to `AGENTS.md`.
-
-### Step 9 — Start the agent
-
-Open your agent in VS Code and paste the kickoff prompt from
-[templates/agent-kickoff-prompt.md](templates/agent-kickoff-prompt.md) (replace the
-placeholders). The agent will:
-
-1. ask about anything missing in your brief;
-2. fill in and validate `project.config.yaml`;
-3. propose the architecture (folders, dependencies, design settings, feature plan) and **wait
-   for your approval**;
-4. build the app shell, then one feature at a time, validating each step.
-
-### Step 10 — Run and check the application
-
-```bash
-ng serve --open
-```
-
-Before accepting each feature:
-
-```bash
-ng build
-ng test --watch=false
-```
-
-Validate the configuration file against the blueprint's schema (the first command installs the
-blueprint's small validation tools once):
-
-```bash
-npm --prefix ../web-design-blueprint-system install
-npm --prefix ../web-design-blueprint-system run validate:config -- "$PWD/project.config.yaml"
-```
-
-Also check by hand: narrow (320 px) and wide screens, keyboard-only navigation, light and dark
-themes, and loading/empty/error states. The full list is in
-[docs/workflows/validation.md](docs/workflows/validation.md).
-
-### Step 11 — Record deviations
-
-If the project intentionally does something differently from the blueprint, record it in
-`project.config.yaml`:
-
-```yaml
-customizations:
-  deviations:
-    - id: DEV-001
-      standard: docs/technologies/angular/architecture.md#5-state-management
-      decision: Use a state library for one complex feature
-      rationale: Cross-feature workflows need devtools
-      approved_by: Tech lead
-      date: 2026-11-15
-```
-
-Never edit the copied blueprint files (other than `config/_project.scss` and `project/`) to
-make a deviation disappear.
-
-### Optional — Right-to-left languages (e.g. Persian)
-
-If `design.direction` is `rtl` or `both`:
-
-```bash
-npm install --save-dev postcss-rtlcss
-```
-
-Create `postcss.config.json` in the project root:
-
-```json
-{ "plugins": { "postcss-rtlcss": { "safeBothPrefix": true } } }
-```
-
-Always set `lang` and `dir` on `<html>` (for example `<html lang="fa" dir="rtl">`). Details:
-[docs/design-system/rtl-ltr.md](docs/design-system/rtl-ltr.md).
-
-### Later — Upgrading to a newer blueprint version
-
-Read the [CHANGELOG](CHANGELOG.md), check out the new tag in the blueprint folder, copy
-`src/styles/` again **except** `config/_project.scss` and `project/`, update
-`blueprint.version` in `project.config.yaml`, then rebuild and review your deviations.
-
----
-
-## 3. See the design system in the Playground
-
-[`playground/`](playground/playground.md) is a standalone Angular app that renders the design
-system live — colors with contrast checks, typography, spacing, components, forms, layout,
-light/dark themes and RTL/LTR. It compiles this repository's `src/styles/` directly, so it
-always shows the real foundation.
-
-```bash
-cd playground
-npm install
-ng serve --open
-```
-
-It opens at http://localhost:4200/. Edit `src/styles/config/_project.scss` and the playground
-updates — a quick way to preview a brand before starting a project.
-
----
-
-## 4. Main capabilities
-
-| Capability | Description | Reference |
+| Page | Route | Content |
 | --- | --- | --- |
-| Generic design system | A brand-neutral visual foundation for any website | [docs/design-system](docs/design-system/design-system.md) |
-| Design tokens | Three levels (primitive → semantic → component), one source (Sass maps), published as CSS custom properties and Bootstrap variables | [design-tokens.md](docs/design-system/design-tokens.md) |
-| Color architecture | Palettes generated from a seed color in OKLCH with fixed lightness per step; semantic colors; WCAG contrast checked at compile time | [color-system.md](docs/design-system/color-system.md) |
-| Themes | Light, dark and custom themes, switched at runtime with one attribute | [themes.md](docs/design-system/themes.md) |
-| Typography | rem scale, text roles, fluid headings, per-language fonts (e.g. Persian and English) | [typography.md](docs/design-system/typography.md) |
-| Spacing and sizing | 4 px scale, semantic aliases, density-based control heights | [spacing-and-sizing.md](docs/design-system/spacing-and-sizing.md) |
-| Responsive layout | Mobile-first breakpoints, app shell, auto grid, container queries | [layout-and-responsive.md](docs/design-system/layout-and-responsive.md) |
-| SCSS standards | Sass module system, documented import order, automatically enforced rules | [technologies/scss](docs/technologies/scss/scss.md) |
-| Bootstrap integration | Bootstrap 5.3 configured from tokens with `@use … with`, plus a runtime theme bridge | [technologies/bootstrap](docs/technologies/bootstrap/bootstrap.md) |
-| Front-end architecture | Angular 22: standalone components, signals, zoneless, feature-based folders | [technologies/angular](docs/technologies/angular/angular.md) |
-| Engineering principles | Readability, modularity, error handling, configuration, security, testing, performance, documentation | [docs/principles](docs/principles/principles.md) |
-| AI agent instructions | Tool-independent `AGENTS.md` plus thin adapters | [AGENTS.md](AGENTS.md) |
-| Project initialization workflow | Nine domain-independent steps with a checklist | [project-initialization.md](docs/workflows/project-initialization.md) |
-| Project configuration | `project.config.yaml` with JSON Schema and validator | [docs/configuration](docs/configuration/configuration.md) |
+| Home | `#/` | Introduction, capability cards with status labels, summaries of featured assets from the live report, reporting workflow, short disclaimer |
+| About | `#/about` | Problem, approach, reporting workflow, development status table and the full analysis disclaimer |
+| Model outputs | `#/outputs` | One card per asset in the report, a category filter, and a details dialog |
+| Contact | `#/contact` | Contact channels configured in `site/src/app/core/site-config/site-config.ts`; no form, nothing is sent |
 
----
+Unknown routes show a Persian not-found page.
 
-## 5. Architecture
+**Model outputs.** Each asset opens in a dialog on the same page (`#/outputs?asset=<id>`, for
+example `#/outputs?asset=btc-usd`), so details are linkable without per-asset routes. Where the
+source data provides them, the dialog shows:
 
-The blueprint is organized in **five layers**. Each layer only relies on the layers above it,
-so generic principles never depend on a technology or a project.
+- Asset name and symbol.
+- Latest closed candle price and the data reference date and time, in Tehran time and UTC.
+- Weekly (`1wk`) and daily (`1d`) results, each with:
+  - five-class probabilities (Bearish, Downtrend, Neutral, Uptrend, Bullish),
+  - binary probabilities (DOWN, UP),
+  - shown as percentage labels with bars, five-class and binary kept separate.
+- The model-generated summary line.
+- A price chart (candle midpoint with SMA-50 and SMA-200), drawn as inline SVG from the price
+  series stored in the report, with pointer and keyboard inspection.
+- The analyst note, with its original paragraph structure, when one exists for the asset.
+- The chart image selected by the Telegram bot, with an option to enlarge it.
 
-```text
-┌───────────────────────────────────────────────────────────────────────────┐
-│ 1. Engineering Principles        docs/principles, docs/api                │ technology-independent
-├───────────────────────────────────────────────────────────────────────────┤
-│ 2. Generic Design System         docs/design-system  +  src/styles        │ brand-independent
-├───────────────────────────────────────────────────────────────────────────┤
-│ 3. Technology Blueprints         docs/technologies/{angular,scss,bootstrap}│ how 1–2 are implemented
-│                                  + src/app (golden examples), playground/ │
-├───────────────────────────────────────────────────────────────────────────┤
-│ 4. AI Agent Instructions         AGENTS.md, CLAUDE.md, docs/workflows     │ how to apply them
-│    & Workflows                                                            │
-├───────────────────────────────────────────────────────────────────────────┤
-│ 5. Project-Specific              templates/, schemas/ → project.config.yaml│ one project's decisions
-│    Configuration                 src/styles/config/_project.scss (copied) │
-└───────────────────────────────────────────────────────────────────────────┘
-```
+**Presentation.** Persian text with the self-hosted Vazirmatn font, right-to-left layout,
+responsive layout down to 320 px with a menu button on small screens, and loading, empty and
+error states for the report data. A single light theme is enabled.
 
-| Layer | Owns | Must not contain |
-| --- | --- | --- |
-| 1. Engineering Principles | Code quality, naming, modularity, separation of concerns, error handling, configuration, security, testing, performance, accessibility, documentation, dependencies | Framework APIs |
-| 2. Generic Design System | Tokens, color, themes, typography, spacing, layout, breakpoints, radius, shadows, z-index, motion, iconography, component specs, interaction states, RTL/LTR, accessibility — and their SCSS implementation | Framework code, a project's brand |
-| 3. Technology Blueprints | Mapping of layers 1–2 to Angular, SCSS and Bootstrap; setup commands; conventions; golden examples | Changes to principles; product code |
-| 4. Agent Instructions & Workflows | Step-by-step procedures, approval gates, validation steps | Long reference material (they link to 1–3) |
-| 5. Project-Specific Configuration | Templates and schema for recording one project's decisions | Explanations (they live in docs) |
+## Technology stack
 
-How a project uses the layers:
+Taken from [`site/package.json`](site/package.json) and [`site/angular.json`](site/angular.json):
 
-```text
-project brief ──▶ project.config.yaml (layer 5, validated by schema)
-                       │ selects technology profiles
-                       ▼
-       Angular / SCSS / Bootstrap profiles (layer 3) ──▶ principles (1) + design system (2)
-                       │
-           agent follows workflows (layer 4) ──▶ application code + copied src/styles
-                       │
-            deviations recorded back in project.config.yaml
-```
-
-Details: [docs/architecture](docs/architecture/architecture.md) and
-[ADR-0001](docs/decisions/0001-five-layer-architecture.md).
-
----
-
-## 6. Repository structure
-
-Every folder is documented by an index file **named after the folder** (for example
-`docs/design-system/design-system.md`); only this root file is called `README.md`. The
-`npm run check:docs` script enforces this.
-
-```text
-web-design-blueprint-system/
-├── README.md                 this document
-├── AGENTS.md                 tool-independent instructions for AI agents (entry point)
-├── CLAUDE.md                 thin adapter for Claude Code (imports AGENTS.md)
-├── CHANGELOG.md              version history
-├── LICENSE
-├── package.json              validation tooling for this repository (dev dependencies only)
-├── .editorconfig             shared editor settings
-│
-├── docs/                     reference documentation, by layer
-│   ├── architecture/         the five layers and how they connect
-│   ├── principles/           layer 1: coding, naming, quality, security standards
-│   ├── api/                  layer 1: API integration principles
-│   ├── design-system/        layer 2: tokens, color, themes, typography, layout, components, RTL, accessibility
-│   ├── technologies/         layer 3: technology profiles
-│   │   ├── angular/          architecture, conventions and testing for Angular
-│   │   ├── scss/             SCSS architecture and rules
-│   │   └── bootstrap/        Bootstrap version policy and integration
-│   ├── workflows/            layer 4: initialization, design system, features, review, refactoring, validation, docs
-│   ├── configuration/        layer 5: project.config.yaml and deviations
-│   ├── decisions/            architecture decision records (ADR 0001–0006)
-│   ├── development/          maintaining and extending this repository, versioning policy
-│   └── deployment/           generic build and deployment standards
-│
-├── templates/                files copied into a new project
-│   ├── project.config.yaml   machine-readable record of project decisions
-│   ├── project-brief.md      project description for the agent
-│   ├── initialization-checklist.md
-│   ├── agent-kickoff-prompt.md
-│   ├── deviations.md
-│   └── adr.md
-├── schemas/                  JSON Schema for project.config.yaml
-├── scripts/                  validators: build-styles, validate-config, check-docs
-│
-├── src/                      reference implementation (not a runnable workspace)
-│   ├── styles/               ★ the design system in SCSS — copied into every project
-│   │   ├── main.scss             entry with Bootstrap
-│   │   ├── main-standalone.scss  entry without a CSS framework
-│   │   ├── config/               project settings (_project.scss)
-│   │   ├── abstracts/            public Sass API: tokens, functions, mixins (no CSS output)
-│   │   ├── tokens/               canonical token definitions
-│   │   ├── themes/               semantic values per theme + validation
-│   │   ├── base/                 custom properties, global behaviour, text roles
-│   │   ├── layout/               app shell and layout primitives
-│   │   ├── components/           patterns Bootstrap lacks (empty state)
-│   │   ├── utilities/            helpers for the no-Bootstrap entry
-│   │   ├── vendors/bootstrap/    Bootstrap configured from tokens + theme bridge
-│   │   └── project/              project-owned CSS (e.g. @font-face)
-│   ├── app/                  Angular reference structure + golden examples
-│   │   ├── core/                 app-wide singletons (config, errors, interceptors, services)
-│   │   ├── shared/               generic components, models and utilities
-│   │   ├── layout/               shell, header, navigation, sidebar, footer, not-found
-│   │   └── features/             one folder per feature (example: placeholder-feature)
-│   ├── assets/               conventions for static files
-│   ├── environments/         conventions for build-time flags
-│   └── testing/              conventions for shared test utilities
-│
-├── playground/               standalone Angular app showcasing the design system live
-│
-└── engineering-audit/        audit of an earlier Angular project — historical reference, unchanged, not a standard
-```
-
-> **About `engineering-audit/`:** these documents describe one specific application. Reusable
-> practices were extracted and classified (general principle, design pattern, Angular
-> convention, project-specific decision, legacy detail, to improve) — see
-> [ADR-0006](docs/decisions/0006-audit-as-reference-not-standard.md). The documents
-> themselves are kept unchanged.
-
-### What a project copies and what it only references
-
-| Item | How | Why |
-| --- | --- | --- |
-| `docs/`, `AGENTS.md`, workflows, schema | **Reference** from the pinned blueprint | One source; no duplicated docs |
-| `src/styles/` | **Copy** into the project | Real code the project's build compiles |
-| `templates/project.config.yaml`, `project-brief.md`, checklist | **Copy** into the project | The project's own decisions |
-| `src/app/` (golden examples) | **Imitate**, do not copy | Patterns, not a library |
-| `engineering-audit/`, `scripts/`, `package.json`, `playground/` | **Do not copy** | Specific to this repository |
-
----
-
-## 7. Working with AI agents
-
-[AGENTS.md](AGENTS.md) is tool-independent and short; details live in the reference documents
-and workflows. Agent-specific files are only **thin adapters**:
-
-| Agent | How it connects |
+| Area | Technology |
 | --- | --- |
-| Codex and agents that read `AGENTS.md` | Directly |
-| Claude Code | `CLAUDE.md` with `@AGENTS.md` |
-| Others | Their own instruction file with one line pointing to `AGENTS.md`, or mention it in the first message |
+| Framework | Angular `^22.2` (standalone components, signals, lazy-loaded routes, hash location) |
+| Language | TypeScript `~6.0` |
+| Styles | SCSS with the Web Design Blueprint design tokens; Bootstrap `~5.3.9` |
+| RTL | `postcss-rtlcss` |
+| Font | `@fontsource-variable/vazirmatn` (self-hosted) |
+| Build | `@angular/build` / Angular CLI `^22.2.7` |
+| Unit tests | Vitest `^5` with jsdom, run through `ng test` |
+| Other runtime | RxJS `~7.8` |
+| Data tooling | Node.js script for data validation; Python 3 script for exporting a report run |
 
-### Example first message (generic)
+**Node.js.** `site/package.json` → `engines.node` is `^22.22.3 || ^24.15.0 || >=26.0.0`.
+[`site/.nvmrc`](site/.nvmrc) pins **26**, which is the version used by the CI workflow.
+The package manager is **npm** (`packageManager: npm@11.12.1`, lockfile `site/package-lock.json`).
 
-The full template is in [templates/agent-kickoff-prompt.md](templates/agent-kickoff-prompt.md).
+## Project structure
+
+The repository combines the Web Design Blueprint (root) with the FinLARES application (`site/`).
+Only the paths relevant to the demo are listed here.
 
 ```text
-We are starting a new web project. Follow the Web Design & Engineering
-Blueprint at ../web-design-blueprint-system, version 2.0.0.
-
-1. Read its AGENTS.md first and follow its reading order.
-2. Read docs/project-brief.md. List missing or ambiguous requirements and
-   ask before proposing anything. Do not invent requirements.
-3. Fill in project.config.yaml from the template and validate it.
-4. Propose the architecture; wait for my approval before generating code.
-5. Then apply the design foundation and implement one feature at a time,
-   validating each step.
-6. Never modify the blueprint. Record deviations in project.config.yaml.
+finlares-demo/
+├── .github/workflows/deploy.yml   GitHub Pages build and deploy workflow
+├── docs/project/                  FinLARES specifications, data schema, deployment guide
+├── site/                          The Angular application
+│   ├── angular.json               Build, serve and test configuration (budgets, assets)
+│   ├── package.json               Scripts and dependencies
+│   ├── .nvmrc                     Node.js version used by CI
+│   ├── project.config.yaml        Blueprint project configuration and recorded deviations
+│   ├── public/                    Static files copied unchanged into the build
+│   │   ├── static-data/           live_report.json, report_media.json (runtime data)
+│   │   └── images/
+│   │       ├── reports/<run_id>/  Bot chart image per asset (<asset-id>.png)
+│   │       └── brand/             FinLARES emblem
+│   ├── scripts/
+│   │   ├── export-bot-report.py   Exports a report run from a local quantdata_bot checkout
+│   │   └── validate-data.mjs      Validates the data files and image paths
+│   └── src/
+│       ├── app/
+│       │   ├── core/report/       Loading, validation, mapping and formatting of the report
+│       │   ├── core/site-config/  Site constants (contact details, featured assets)
+│       │   ├── features/          home, about, model-outputs, contact (one folder per page)
+│       │   ├── layout/            App shell and not-found page
+│       │   └── shared/            Generic components (probability list, spinner, empty state)
+│       └── styles/                Blueprint SCSS foundation; project styles in styles/project/
+├── src/, playground/, templates/, schemas/, scripts/   Web Design Blueprint (see below)
+└── quantdata_bot/                 Telegram bot source, local only (git-ignored, read-only)
 ```
 
-### What to expect from the agent
+Every folder contains a `<folder>.md` index describing its contents, for example
+[`site/src/app/app.md`](site/src/app/app.md).
 
-| Stage | Agent behaviour |
-| --- | --- |
-| Reading `AGENTS.md` | Follows the reading order; opens only the documents relevant to the task |
-| Project configuration | Reads `project.config.yaml`; runs the initialization workflow if it is missing |
-| Technology profile | Picks Angular/SCSS/Bootstrap profiles from `frontend.*`; says so explicitly if no profile exists |
-| Design system | Tokens only; native HTML and Bootstrap first; all interaction states; RTL and dark mode |
-| Architecture proposal | Folder structure, dependencies with reasons, design settings, feature order |
-| Approval | Asks before: architecture, new runtime dependencies, deviations, deleting files |
-| Incremental work | One feature or concern per change; files generated with the CLI |
-| Validation | Runs build/lint/tests and manual checks; reports exactly what ran — never claims success without running it |
+## Prerequisites
 
----
+- **Node.js** 26 (per `site/.nvmrc`); 22.22.3+ or 24.15.0+ are also accepted by `engines`.
+- **npm** 11 (`packageManager: npm@11.12.1`).
+- **Git**.
+- **Python 3**, only for exporting a new report run (`npm run export:report`), together with a
+  local copy of `quantdata_bot/` at the repository root.
 
-## 8. Reuse and extension
+The Angular CLI is a dev dependency; it does not need to be installed globally (use `npx ng`).
 
-| Goal | How | Reference |
-| --- | --- | --- |
-| Add a brand theme | Add an entry to `$custom-themes` that extends `light` or `dark` and overrides only the tokens you need; the build checks completeness and contrast | [themes.md](docs/design-system/themes.md) |
-| Add a technology profile (e.g. React, Vue) | Create `docs/technologies/<name>/` following the profile contract; golden examples in `examples/<name>/`; reuse `src/styles`; write an ADR | [technologies.md](docs/technologies/technologies.md) |
-| Extend the token system | Pick the right level (primitive / semantic / component); a semantic token needs a value in every theme or the build fails | [design-tokens.md](docs/design-system/design-tokens.md#6-extending-the-token-system-blueprint-maintainers) |
-| Add a golden example | Minimal, generic, placed where its pattern belongs; listed in the profile index; its stylesheet compiles with `npm run build:styles` | [development.md](docs/development/development.md) |
-| Add an engineering standard | Technology-independent → `docs/principles/`, otherwise the profile; add a review checklist item; ADR if it changes practice | [development.md](docs/development/development.md#adding-to-the-blueprint) |
-| Promote a project pattern | Record it as a deviation or candidate in the project → remove project vocabulary → express with tokens → docs, example, CHANGELOG | [Promoting a project pattern](docs/development/development.md#promoting-a-project-pattern) |
-
----
-
-## 9. Versioning and maintenance
-
-| Change | Version | Examples |
-| --- | --- | --- |
-| Patch | `x.y.Z` | Wording fixes, broken links, SCSS bug fixes that do not intentionally change values |
-| Minor | `x.Y.0` | New token, optional config field, golden example, workflow, technology profile, playground features |
-| Major | `X.0.0` | Renamed or removed tokens/classes, changed scale values, new required schema fields, a different default technology (e.g. Bootstrap 6), changed folder conventions |
-
-- **Updating standards:** each change comes with a CHANGELOG entry and, when it has lasting impact, an ADR; `npm run validate` must pass; releases are git tags `vX.Y.Z` matching `package.json`.
-- **Pinning in projects:** record `blueprint.version` in `project.config.yaml` and keep the blueprint checkout on that tag. A new release never changes an existing project until it upgrades.
-- **Breaking changes:** listed in the CHANGELOG under **Breaking**, with a migration section.
-- **Project feedback:** deviations are the main source of improvements; generic ones are promoted into the blueprint.
-- **Backward compatibility:** deprecate before removing — keep the old name for one minor release, mark it `@deprecated`, remove it in the next major.
-
----
-
-## 10. Validation
-
-### Checking this repository
+## Installation
 
 ```bash
-npm install
-npm run validate
+git clone https://github.com/khakimoh/finlares-demo.git
+cd finlares-demo/site
+npm ci
 ```
 
-| Check | Command | Ensures |
-| --- | --- | --- |
-| Styles | `npm run build:styles` | Both entries and all `src/app/` component stylesheets compile with zero Sass warnings from this repository; no `@import`, `!important` or raw colors outside token files; `abstracts/` emits no CSS; contrast checks pass in every theme |
-| Config | `npm run validate:config` | The template matches the JSON Schema and cross-field rules |
-| Docs | `npm run check:docs` | Every folder has a meaningful index file named after it; relative links resolve; no domain vocabulary in reusable files |
+All application commands below are run from `site/`.
 
-### Verified results
+## Running locally
 
-This repository is not a runnable Angular workspace, so it has no application build of its
-own. The golden examples were verified in a freshly generated Angular 22.2 workspace:
-`ng build` (production, AOT with strict templates) succeeded with no compile errors, all 7
-unit tests passed, and a browser check covered the responsive shell, focus management, form
-validation, dark mode and `dir="rtl"`. The [playground](playground/playground.md) builds with
-no errors or warnings and its unit tests pass.
+```bash
+npm start
+```
 
----
+This runs `ng serve` with the `development` configuration. Open <http://localhost:4200/>.
+The development server serves the app at the root path, so no base href change is needed.
 
-## 11. Limitations and open decisions
+## Production build
 
-- **Bootstrap brand colors are compile-time.** Runtime themes change neutrals and surfaces; a different brand color per tenant needs a separate build ([ADR-0003](docs/decisions/0003-bootstrap-via-sass-module-configuration.md)).
-- **Bootstrap 5.3 still uses `@import` internally.** Its deprecation warnings are silenced with `quietDeps` (Angular does this automatically). Moving to Bootstrap 6 (currently alpha) will be a major release.
-- **Only the Angular profile exists.** React and Vue are documented extension points.
-- **Tokens are defined in Sass only.** Exporting them for design tools (e.g. DTCG format) can be added later ([ADR-0002](docs/decisions/0002-sass-tokens-canonical-source.md)).
-- **Full Bootstrap CSS is about 270 kB raw** (about 27 kB transferred); ways to trim it are in the Angular profile.
-- **Authentication, backend and business logic** are intentionally not implemented; they are project work.
-- **Folder index files are named `<folder>.md`.** GitHub only auto-displays files named `README.md` below a folder listing, so open the folder's `<folder>.md` file directly when browsing on GitHub.
+```bash
+npm run build:pages
+```
+
+`build:pages` first runs `npm run validate:data`, then
+`ng build --base-href "${PAGES_BASE_HREF:-/finlares-demo/}"`:
+
+- **Configuration:** `production` (the default configuration of the `build` target in
+  `angular.json`), with bundle budgets of 700 kB warning / 1 MB error for the initial bundle.
+- **Base href:** `/finlares-demo/` by default. In CI, `PAGES_BASE_HREF` is set from the
+  `base_path` output of `actions/configure-pages`, so a renamed repository still builds correctly.
+  All data and image URLs are relative, and hash routing means GitHub Pages only ever serves
+  `index.html`.
+- **Output:** `site/dist/site/browser/` (this folder is the Pages artifact).
+
+`npm run build` is the plain `ng build` without data validation and with the default base href `/`,
+suitable for hosting at a domain root but not for the GitHub Pages sub-path.
+
+**Verifying a build.** The command exits with an error on a data-validation failure, a compile
+error or an exceeded budget. To check the sub-path locally:
+
+```bash
+mkdir -p /tmp/pages && cp -R dist/site/browser /tmp/pages/finlares-demo
+cd /tmp/pages && python3 -m http.server 4401
+```
+
+Then open <http://localhost:4401/finlares-demo/>.
+
+Other checks:
+
+```bash
+npm run validate:data
+npx ng test --watch=false
+```
+
+## Deployment to GitHub Pages
+
+Deployment is automatic on pushes to **`master`**, which is the repository's only and default
+branch (there is no `main` branch):
+
+1. Changes are committed and pushed to `master`.
+2. GitHub Actions starts the workflow *Deploy FinLARES Demo to GitHub Pages*.
+3. Dependencies are installed with `npm ci` in `site/`.
+4. Unit tests run (`npx ng test --watch=false`).
+5. The data is validated and the production build is generated (`npm run build:pages`).
+6. `site/dist/site/browser` is uploaded as the Pages artifact.
+7. The deploy job publishes it to GitHub Pages.
+
+**One-time repository setting** (by the repository owner, in the GitHub UI):
+
+`Settings → Pages → Build and deployment → Source → GitHub Actions`
+
+If the `github-pages` environment has protection rules, `master` must be allowed to deploy.
+
+**Manual deployment.** The workflow has a `workflow_dispatch` trigger: GitHub → **Actions** →
+*Deploy FinLARES Demo to GitHub Pages* → **Run workflow** (branch `master`), or:
+
+```bash
+gh workflow run deploy.yml --ref master
+```
+
+**Expected URL:** <https://khakimoh.github.io/finlares-demo/> (also shown on the deploy job once
+it has run). Deployment has not been verified yet. The post-deployment checklist, rollback steps
+and common failures are in [docs/project/DEPLOYMENT_GUIDE.md](docs/project/DEPLOYMENT_GUIDE.md).
+
+## Data and model outputs
+
+The site reads two local files at runtime, both under
+[`site/public/static-data/`](site/public/static-data/static-data.md):
+
+| File | Content |
+| --- | --- |
+| `live_report.json` | The FinLARES live estimation report, copied unchanged from the bot. Top level: `run_id`, `status`, `execution_time_utc`, `timeframes`, `results` keyed by timeframe (`1wk`, `1d`), each with an `estimates` list (per asset: `asset`, `close`, `candle_date`, `candle_status`, `five_class`, `binary`, `status`, `warnings`, …), and `blocks` (report text and chart series). |
+| `report_media.json` | Per asset of the same run: `symbol`, `id`, `name`, `asset_type` (category), `chart_image` (relative path) and `analyst_note` (text or `null`). |
+
+A `live_report.pdf` copy of the same report is stored next to them but is not linked from the site.
+Chart images live in `site/public/images/reports/<run_id>/<asset-id>.png`. The current run is
+`20261202_152621_live-1wk-1d` with 13 assets.
+
+The full data contract is in [docs/project/DATA_SCHEMA.md](docs/project/DATA_SCHEMA.md). The
+files are generated, not edited by hand.
+
+**Publishing a new report run** (from `site/`, with `quantdata_bot/` present at the repository root):
+
+```bash
+npm run export:report
+npm run validate:data
+git add public/static-data public/images/reports
+git commit -m "Update model outputs to <run_id>"
+git push
+```
+
+`export:report` reads `../quantdata_bot` read-only (`--run <run_id>` selects a specific run),
+copies the report files, copies the bot's newest chart image for each asset and replaces the
+previous run's images. **A commit and push to `master` is required** for the change to appear on
+the deployed site; the workflow then rebuilds and redeploys. If validation fails in CI, the build
+stops and the previous deployment stays live.
+
+## CI/CD
+
+Workflow: [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)
+
+| Item | Value |
+| --- | --- |
+| Triggers | `push` to `master`; manual `workflow_dispatch` |
+| Build job | checkout → setup-node (version from `site/.nvmrc`, npm cache) → `npm ci` → unit tests → `actions/configure-pages` → `npm run build:pages` → `actions/upload-pages-artifact` (`site/dist/site/browser`) |
+| Deploy job | runs after build, environment `github-pages`, `actions/deploy-pages` |
+| Permissions | `contents: read` for the workflow; `pages: write` and `id-token: write` for the deploy job only |
+| Concurrency | group `pages`; an in-progress deployment is not cancelled |
+| Secrets | none |
+
+## Current limitations and scope
+
+- **Static only.** No backend, database, authentication or external API. Everything is served
+  from files in the build.
+- **Snapshot data.** The site shows one exported report run. It does not update by itself; new
+  data appears only after an export, commit and push.
+- **No live or real-time functionality.** There is no runtime connection to the Telegram bot,
+  the models or market data sources.
+- **No new analysis.** The site does not generate predictions or compute indicators beyond
+  displaying the report's own values and price series.
+- **Not financial advice.** The outputs are analytical model estimates, not guaranteed outcomes.
+  The site makes no accuracy or profitability claims; see the disclaimer on the About page.
+- **Language.** Persian only; one light theme.
+- **Contact.** Only channels set in `site-config.ts` are shown; phone and Telegram are currently
+  not set.
+- **Deployment** is configured but not yet verified on GitHub.
+
+## Web Design Blueprint
+
+The repository root is the **Web Design & Engineering Blueprint** (version 2.0.0, see
+[CHANGELOG.md](CHANGELOG.md)) on which the site is built: engineering principles, a
+brand-neutral design system, technology profiles and templates. The FinLARES site keeps the
+Blueprint's tokens, components and conventions; its intentional deviations are recorded in
+[`site/project.config.yaml`](site/project.config.yaml).
+
+| Need | Location |
+| --- | --- |
+| Instructions for AI coding agents | [AGENTS.md](AGENTS.md) |
+| Documentation index | [docs/docs.md](docs/docs.md) |
+| Design system | [docs/design-system/design-system.md](docs/design-system/design-system.md) |
+| Workflows (feature development, validation, review) | [docs/workflows/workflows.md](docs/workflows/workflows.md) |
+| Design-system showcase | [playground/](playground/playground.md) |
+| FinLARES project documents | [docs/project/project.md](docs/project/project.md) |
+
+Blueprint maintenance checks run from the repository root (`npm install` once, then
+`npm run validate`).
+
+## License
+
+[MIT](LICENSE), Copyright (c) 2026 Mohammad Khaki.

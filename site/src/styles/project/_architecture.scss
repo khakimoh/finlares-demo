@@ -1,0 +1,277 @@
+// Product architecture diagram on the Home page (features/home/components/product-architecture.ts).
+// Stages flow in reading order: right to left from lg (RTL), top to bottom below it.
+// Status is shown by a labelled badge on every block; border and dot styles repeat it.
+@use "../abstracts" as ds;
+
+$_gap: ds.space(8);
+$_gap-mobile: ds.space(10);
+
+.fl-arch-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: ds.space(3) ds.space(6);
+  margin: 0 0 ds.space(6);
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: inline-flex;
+    gap: ds.space(2);
+    align-items: center;
+  }
+}
+
+.fl-arch {
+  display: grid;
+  row-gap: $_gap-mobile;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @include ds.media-up("lg") {
+    grid-template-columns: minmax(0, 1.35fr) repeat(4, minmax(0, 1fr));
+    column-gap: $_gap;
+  }
+
+  &__stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: ds.space(2);
+
+    // Single-block stages sit centred beside the taller input stage.
+    @include ds.media-up("lg") {
+      justify-content: center;
+
+      &:not(.fl-arch__stage--inputs) .fl-arch__block {
+        flex: 0 0 auto;
+      }
+    }
+  }
+
+  &__plus {
+    align-self: center;
+    color: var(--ds-color-text-tertiary);
+    font-size: ds.font-size("xl");
+    font-weight: ds.font-weight("bold");
+    line-height: ds.line-height("tight");
+  }
+
+  // Connector from the previous stage.
+  &__arrow {
+    position: absolute;
+    inset-block-start: calc(-1 * #{$_gap-mobile});
+    inset-inline: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    block-size: $_gap-mobile;
+    color: var(--ds-color-text-tertiary);
+
+    @include ds.media-up("lg") {
+      inset-block: 0;
+      inset-inline: calc(-1 * #{$_gap}) auto;
+      inline-size: $_gap;
+      block-size: auto;
+    }
+
+    svg {
+      fill: none;
+      stroke: currentcolor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  &__arrow-h {
+    display: none;
+    inline-size: ds.space(6);
+
+    @include ds.media-up("lg") {
+      display: block;
+    }
+  }
+
+  &__arrow-v {
+    block-size: ds.space(8);
+    inline-size: ds.space(4);
+
+    @include ds.media-up("lg") {
+      display: none;
+    }
+  }
+
+  &__block {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: ds.space(2);
+    padding: ds.space(4);
+    border: ds.border-width() solid var(--ds-color-border);
+    border-block-start: ds.border-width("medium") solid var(--fl-arch-status, var(--ds-color-border-strong));
+    border-radius: ds.radius("container");
+    background-color: var(--ds-color-surface);
+    box-shadow: ds.shadow("sm");
+
+    &[data-status="operational"] {
+      --fl-arch-status: var(--ds-color-success);
+    }
+
+    &[data-status="development"] {
+      --fl-arch-status: var(--ds-color-warning);
+    }
+
+    &[data-status="vision"] {
+      --fl-arch-status: var(--ds-color-secondary);
+
+      border-style: dashed;
+    }
+  }
+
+  &__head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: ds.space(2);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__icon {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    inline-size: ds.space(10);
+    block-size: ds.space(10);
+    border: ds.border-width() solid var(--fl-accent-border);
+    border-radius: ds.radius("md");
+    background-color: var(--fl-accent-bg);
+    color: var(--fl-accent);
+
+    svg {
+      inline-size: ds.icon-size("lg");
+      block-size: ds.icon-size("lg");
+      fill: none;
+      stroke: currentcolor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    @each $accent in ("primary", "secondary", "info", "success") {
+      &[data-accent="#{$accent}"] {
+        --fl-accent: var(--ds-color-#{$accent});
+        --fl-accent-bg: var(--ds-color-#{$accent}-subtle);
+        --fl-accent-border: var(--ds-color-#{$accent}-border);
+      }
+    }
+  }
+
+  &__title {
+    margin: 0;
+    font-size: ds.font-size("lg");
+    font-weight: ds.font-weight("semibold");
+  }
+
+  &__en {
+    margin: 0;
+    color: var(--ds-color-text-tertiary);
+    font-size: ds.font-size("xs");
+    font-weight: ds.font-weight("medium");
+    text-align: end;
+  }
+
+  &__text {
+    margin: 0;
+    color: var(--ds-color-text-secondary);
+    font-size: ds.font-size("sm");
+  }
+
+  &__items {
+    display: grid;
+    gap: ds.space(1);
+    margin: ds.space(1) 0 0;
+    padding: 0;
+    font-size: ds.font-size("sm");
+    list-style: none;
+
+    li {
+      display: flex;
+      gap: ds.space(2);
+      align-items: baseline;
+
+      &::before {
+        flex-shrink: 0;
+        inline-size: ds.space(2);
+        block-size: ds.space(2);
+        border: ds.border-width("medium") solid var(--fl-dot);
+        border-radius: ds.radius("circle");
+        background-color: var(--fl-dot);
+        content: "";
+      }
+
+      &[data-status="operational"] {
+        --fl-dot: var(--ds-color-success);
+      }
+
+      &[data-status="development"] {
+        --fl-dot: var(--ds-color-warning);
+      }
+
+      &[data-status="vision"] {
+        --fl-dot: var(--ds-color-secondary);
+
+        &::before {
+          background-color: transparent;
+        }
+      }
+    }
+  }
+
+  &__link {
+    margin-block-start: auto;
+    padding-block-start: ds.space(2);
+    font-size: ds.font-size("sm");
+    font-weight: ds.font-weight("semibold");
+  }
+
+  &__block--business {
+    background-color: var(--ds-color-surface-subtle);
+  }
+}
+
+// Downstream business layer, under the last stage.
+.fl-arch-business {
+  display: grid;
+  margin-block-start: ds.space(1);
+
+  @include ds.media-up("lg") {
+    grid-template-columns: minmax(0, 1.35fr) repeat(4, minmax(0, 1fr));
+    column-gap: $_gap;
+
+    .fl-arch__block {
+      grid-column: 3 / -1;
+    }
+  }
+
+  &__connector {
+    display: flex;
+    justify-content: center;
+    color: var(--ds-color-text-tertiary);
+
+    @include ds.media-up("lg") {
+      grid-column: 5 / 6;
+    }
+
+    svg {
+      inline-size: ds.space(4);
+      block-size: ds.space(8);
+      fill: none;
+      stroke: currentcolor;
+      stroke-width: 2;
+      stroke-dasharray: 3 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+}

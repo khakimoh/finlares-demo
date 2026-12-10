@@ -1,0 +1,15 @@
+// =============================================================================
+// Project stylesheet extension point — FinLARES demo site
+// -----------------------------------------------------------------------------
+// Project-owned. Loaded last by the entry file. Tokens only; project classes
+// use the `fl-` prefix. The Vazirmatn font files are bundled through
+// angular.json "styles" (@fontsource-variable/vazirmatn); the stack itself is
+// declared in config/_project.scss ($font-families-by-lang).
+// =============================================================================
+
+@use "site";
+@use "probability";
+@use "chart";
+@use "dialog";
+@use "architecture";
+@use "team";
