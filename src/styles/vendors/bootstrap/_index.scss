@@ -1,0 +1,151 @@
+// =============================================================================
+// Bootstrap 5.3 — configured from design tokens
+// -----------------------------------------------------------------------------
+// Supported mechanism: Sass module configuration (`@use … with (…)`) of
+// Bootstrap's `!default` variables. Bootstrap's source is never edited or
+// copied. Tokens are the source; Bootstrap is a consumer.
+//
+//   tokens  ──>  this file (compile-time Bootstrap variables)
+//   themes  ──>  _bridge.scss (runtime --bs-* custom properties per theme)
+//
+// Requires `node_modules` on the Sass load path (Angular CLI resolves it
+// automatically; the sass CLI needs --load-path=node_modules).
+// Docs: docs/technologies/bootstrap/bootstrap.md
+// =============================================================================
+
+@use "sass:map";
+@use "../../abstracts" as ds;
+@use "../../themes";
+@use "helpers";
+
+$_light: themes.theme("light");
+
+// Values computed before configuring Bootstrap (Sass requires @use rules
+// before any function definitions, so helpers live in _helpers.scss).
+$_spacers: helpers.spacers((0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16));
+
+@use "bootstrap/scss/bootstrap" with (
+  // -- Global switches --------------------------------------------------------
+  $enable-dark-mode: true,
+  $color-mode-type: data,
+  $enable-shadows: false,
+  $enable-reduced-motion: true,
+  $enable-rfs: false,                       // fluid sizes come from tokens
+  $enable-negative-margins: false,
+  $min-contrast-ratio: 4.5,                 // WCAG AA for color-contrast()
+
+  // -- Colors (static, from the light theme; runtime values via _bridge) ------
+  $primary: map.get($_light, "primary"),
+  $secondary: map.get($_light, "secondary"),
+  $success: map.get($_light, "success"),
+  $info: map.get($_light, "info"),
+  $warning: map.get($_light, "warning"),
+  $danger: map.get($_light, "danger"),
+  $light: ds.palette("neutral", 100),
+  $dark: ds.palette("neutral", 900),
+  $body-color: map.get($_light, "text-primary"),
+  $body-bg: map.get($_light, "background"),
+
+  // -- Typography -------------------------------------------------------------
+  $font-family-sans-serif: ds.$font-family-base,
+  $font-family-monospace: ds.$font-family-mono,
+  $headings-font-family: ds.$font-family-heading,
+  $font-size-base: ds.font-size("md"),
+  $font-size-sm: ds.font-size("sm"),
+  $font-size-lg: ds.font-size("xl"),
+  $font-weight-normal: ds.font-weight("regular"),
+  $font-weight-medium: ds.font-weight("medium"),
+  $font-weight-semibold: ds.font-weight("semibold"),
+  $font-weight-bold: ds.font-weight("bold"),
+  $line-height-base: ds.line-height("normal"),
+  $line-height-sm: ds.line-height("snug"),
+  $line-height-lg: ds.line-height("relaxed"),
+  $h1-font-size: helpers.heading-size("h1"),
+  $h2-font-size: helpers.heading-size("h2"),
+  $h3-font-size: helpers.heading-size("h3"),
+  $h4-font-size: helpers.heading-size("h4"),
+  $h5-font-size: helpers.heading-size("h5"),
+  $h6-font-size: helpers.heading-size("h6"),
+  $headings-font-weight: ds.font-weight("semibold"),
+  $headings-line-height: ds.line-height("tight"),
+  $small-font-size: ds.font-size("sm"),
+
+  // -- Spacing, grid, breakpoints ---------------------------------------------
+  $spacer: ds.space(4),
+  $spacers: $_spacers,
+  $grid-breakpoints: helpers.unquote-keys(ds.$breakpoints),
+  $container-max-widths: helpers.unquote-keys(ds.$container-max-widths),
+  $grid-gutter-width: ds.space("gutter"),
+  $container-padding-x: ds.space("gutter"),
+
+  // -- Shape and elevation ----------------------------------------------------
+  $border-radius-sm: ds.radius("sm"),
+  $border-radius: ds.radius("md"),
+  $border-radius-lg: ds.radius("lg"),
+  $border-radius-xl: ds.radius("xl"),
+  $border-radius-xxl: ds.radius("2xl"),
+  $box-shadow-sm: ds.shadow("sm"),
+  $box-shadow: ds.shadow("md"),
+  $box-shadow-lg: ds.shadow("xl"),
+  $box-shadow-inset: ds.shadow("inset"),
+  $zindex-dropdown: ds.z("dropdown"),
+  $zindex-sticky: ds.z("sticky"),
+  $zindex-fixed: ds.z("fixed"),
+  $zindex-offcanvas-backdrop: ds.z("drawer-backdrop"),
+  $zindex-offcanvas: ds.z("drawer"),
+  $zindex-modal-backdrop: ds.z("modal-backdrop"),
+  $zindex-modal: ds.z("modal"),
+  $zindex-popover: ds.z("popover"),
+  $zindex-tooltip: ds.z("tooltip"),
+  $zindex-toast: ds.z("toast"),
+
+  // -- Motion -----------------------------------------------------------------
+  $transition-base: all ds.duration("base") ds.easing("standard"),
+  $transition-fade: opacity ds.duration("fast") ds.easing("linear"),
+  $btn-transition: (color ds.duration("fast") ds.easing("standard"), background-color ds.duration("fast") ds.easing("standard"), border-color ds.duration("fast") ds.easing("standard"), box-shadow ds.duration("fast") ds.easing("standard")),
+
+  // -- Focus ------------------------------------------------------------------
+  $focus-ring-width: ds.$focus-ring-width,
+  $focus-ring-color: var(--ds-color-focus-ring),
+
+  // -- Components (from component tokens) -------------------------------------
+  $input-btn-padding-y: helpers.padding-y(ds.control-height("md"), ds.font-size("md")),
+  $input-btn-padding-y-sm: helpers.padding-y(ds.control-height("sm"), ds.font-size("sm")),
+  $input-btn-padding-y-lg: helpers.padding-y(ds.control-height("lg"), ds.font-size("xl")),
+  $btn-padding-x: ds.component-token("button", "padding-x"),
+  $btn-font-weight: ds.component-token("button", "font-weight"),
+  $btn-border-radius: ds.component-token("button", "radius"),
+  $input-padding-x: ds.component-token("input", "padding-x"),
+  $input-border-radius: ds.component-token("input", "radius"),
+  $input-bg: ds.component-token("input", "background"),
+  $input-border-color: ds.component-token("input", "border-color"),
+  $input-placeholder-color: ds.component-token("input", "placeholder-color"),
+  $input-disabled-bg: ds.component-token("input", "disabled-background"),
+  $form-check-input-border: 1px solid ds.component-token("input", "border-color"),
+  $card-spacer-x: ds.component-token("card", "padding"),
+  $card-spacer-y: ds.component-token("card", "padding"),
+  $card-bg: ds.component-token("card", "background"),
+  $card-border-color: ds.component-token("card", "border-color"),
+  $card-border-radius: ds.component-token("card", "radius"),
+  $dropdown-bg: ds.component-token("overlay", "background"),
+  $dropdown-border-radius: ds.component-token("overlay", "radius"),
+  $modal-content-bg: ds.component-token("overlay", "background"),
+  $modal-content-border-radius: ds.component-token("overlay", "radius"),
+  $modal-backdrop-opacity: ds.component-token("overlay", "backdrop-opacity"),
+  $badge-border-radius: ds.component-token("badge", "radius"),
+  $badge-padding-x: ds.component-token("badge", "padding-x"),
+  $badge-font-weight: ds.component-token("badge", "font-weight"),
+  $table-cell-padding-y: ds.component-token("table", "cell-padding-y"),
+  $table-cell-padding-x: ds.component-token("table", "cell-padding-x"),
+
+  // -- Utility API: add utilities here; set a key to null to remove one -------
+  $utilities: (
+    "text-wrap-style": (
+      property: text-wrap,
+      class: text,
+      values: (balance: balance, pretty: pretty),
+    ),
+  ),
+);
+
+@use "bridge";
